@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>古文単語クイズ</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="../js/storage.js"></script>
+
+    <script>
+        if (!isBonusActive()) {
+            window.location.replace("../benefits.html");
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- スタート画面 -->
+    <section id="start-screen" class="screen">
+        <h1>古文単語クイズ</h1>
+
+        <label for="question-count">
+            何問ずつやりますか？
+        </label>
+
+        <select id="question-count">
+            <option value="3">3問</option>
+            <option value="5" selected>5問</option>
+            <option value="10">10問</option>
+            <option value="15">15問</option>
+            <option value="20">20問</option>
+        </select>
+
+        <button id="start-button">
+            スタート
+        </button>
+    </section>
+
+
+    <!-- 問題画面 -->
+    <section id="quiz-screen" class="screen hidden">
+
+        <div class="quiz-header">
+            <span id="question-number">1 / 5</span>
+        </div>
+
+        <div class="question-card">
+
+            <h2 id="word"></h2>
+
+            <div id="choices"></div>
+
+            <button id="answer-button" disabled>
+                回答する
+            </button>
+
+        </div>
+
+        <!-- 回答後に表示 -->
+        <div id="answer-result" class="hidden">
+
+            <h3 id="result-title"></h3>
+
+            <p id="result-message"></p>
+
+            <div class="meaning-box">
+                <h3>この単語の意味</h3>
+                <p id="all-meanings"></p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 終了画面 -->
+    <section id="set-result-screen" class="screen hidden">
+
+        <h1>終了！</h1>
+
+        <div id="score"></div>
+
+        <h2>今回の結果</h2>
+
+        <div id="result-list"></div>
+
+        <div class="result-buttons">
+
+            <button id="next-set-button">
+                次へ進む
+            </button>
+
+            <button id="review-button">
+                復習
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="flashcard-screen" class="screen hidden">
+
+    <div class="flashcard-header">
+        <span id="flashcard-number">1 / 5</span>
+    </div>
+
+    <div id="flashcard" class="flashcard">
+
+        <div id="flashcard-source-number"
+             class="flashcard-source-number">
+        </div>
+
+        <div id="flashcard-word"
+             class="flashcard-word">
+        </div>
+
+        <div id="flashcard-meaning"
+             class="flashcard-meaning hidden">
+        </div>
+
+        <div id="flashcard-hint"
+             class="flashcard-hint">
+            タップして意味を見る
+        </div>
+
+    </div>
+
+    <button id="flashcard-next">
+        次のカード
+    </button>
+
+    <button id="flashcard-skip">
+        フラッシュカードをスキップ
+    </button>
+
+</section>
+
+</div>
+
+<script src="./words.js"></script>
+<script src="./script.js"></script>
+
+</body>
+</html>
