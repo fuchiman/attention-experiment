@@ -1,0 +1,458 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>実験に参加する｜集中力測定実験</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/experiment.css">
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/account.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/experiment.js"></script>
+</head>
+
+<body class="experiment-page">
+  <header id="site-header"></header>
+
+  <main class="experiment-container">
+
+    <!-- 実験開始前 -->
+    <section id="entry-screen" class="experiment-screen">
+      <div class="page-heading">
+        <p class="eyebrow">CONCENTRATION EXPERIMENT</p>
+        <h1>実験に参加する</h1>
+        <p>開始する前に、以下の説明と注意事項を確認してください。</p>
+      </div>
+
+      <section class="experiment-panel warning-panel">
+        <h2>最初に確認してください</h2>
+        <p class="warning-lead">
+          実験中にページを閉じたり、別のアプリに切り替えたりしないでください。
+        </p>
+        <ul>
+          <li>音声が聞こえる環境で参加してください。</li>
+          <li>通信が安定した場所で行ってください。</li>
+          <li>実験中は画面を閉じたり、別のアプリに切り替えたりしないでください。</li>
+          <li>画面をロックしたり、ブラウザーを終了したりしないでください。</li>
+          <li>途中で中断した場合、最初からやり直しになることがあります。</li>
+          <li>実験終了後、データ送信が完了するまで画面を閉じないでください。</li>
+        </ul>
+        <div class="audio-credit">
+  <p>音源について</p>
+  <small>
+    本実験で使用する音源は、
+    <a href="https://www.musicca.com/"
+       target="_blank"
+       rel="noopener noreferrer">Musicca</a>
+    のコードプレイヤーおよびバーチャル楽器音源を使用して制作しました。
+  </small>
+</div>
+      </section>
+
+<section class="experiment-panel participant-panel">
+  <h2>参加者ID</h2>
+  <div class="participant-id-row">
+    <strong id="participant-id">読み込み中</strong>
+    <button type="button" class="secondary-button" id="copy-id">
+      コピー
+    </button>
+  </div>
+  <p class="small-note">
+    実験データの管理に使用します。氏名は記録しません。
+  </p>
+</section>
+
+      <section class="experiment-panel">
+        <h2>開始前のチェック</h2>
+        <p>すべて確認してから次へ進んでください。</p>
+
+        <div class="check-list">
+          <label>
+            <input type="checkbox" class="precheck">
+            音声が聞こえる環境にいる
+          </label>
+          <label>
+            <input type="checkbox" class="precheck">
+            通信環境が安定している
+          </label>
+          <label>
+            <input type="checkbox" class="precheck">
+            実験中は画面を閉じず、別のアプリに切り替えない
+          </label>
+          <label>
+            <input type="checkbox" class="precheck">
+            実験終了後、データ送信が完了するまで待つ
+          </label>
+        </div>
+      </section>
+
+      <section class="experiment-panel">
+        <h2>実験の進め方</h2>
+        <ol class="step-list">
+        <li>課題の説明を確認します。</li>
+        <li>必要であれば練習を行います。</li>
+        <li>ウォーミングアップを行います。</li>
+        <li>準備ができたら本番を開始します。</li>
+        <li>終了後、回答データを送信します。</li>
+        </ol>
+      </section>
+
+    <div class="screen-actions">
+    <a href="index.html" class="secondary-button button-link">
+        ホームへ戻る
+    </a>
+
+    <button type="button" class="primary-button" id="to-rules" disabled>
+        課題の説明へ進む
+    </button>
+    </div>
+
+    <p class="button-guidance" id="to-rules-guidance">
+    上の項目すべてにチェックを入れると進めます。
+    </p>
+    </section>
+
+
+    <!-- 課題の説明 -->
+    <section id="rules-screen" class="experiment-screen" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">STEP 1</p>
+        <h1>課題の説明</h1>
+        <p>本番で行う課題のルールを確認してください。</p>
+      </div>
+
+      <section class="experiment-panel">
+        <h2>どんな課題をするのか</h2>
+        <p class="rule-lead">
+          3つの選択肢のうち、ほかの2つと文字の組み合わせが異なるものを1つ選んでください。
+        </p>
+
+        <div class="example-question">
+          <p class="example-caption">例：次の3つから異なるものを選ぶ</p>
+          <div class="example-options">
+            <div class="example-option">
+              <span>選択肢 1</span>
+              <strong>CGP</strong>
+            </div>
+            <div class="example-option example-correct">
+              <span>選択肢 2</span>
+              <strong>CPN</strong>
+            </div>
+            <div class="example-option">
+              <span>選択肢 3</span>
+              <strong>PGC</strong>
+            </div>
+          </div>
+          <p class="small-note">
+            この例では、選択肢2だけに「N」が含まれています。
+          </p>
+        </div>
+
+        <h3>回答するときのポイント</h3>
+        <ul>
+          <li>文字の並び順ではなく、使われている文字の組み合わせを比べてください。</li>
+          <li>3つの選択肢から、異なるものを1つだけ選んでください。</li>
+          <li>正解が分からなくても、できるだけ判断してください。</li>
+        </ul>
+      </section>
+
+      <section class="experiment-panel">
+        <h2>回答のルール</h2>
+        <ul>
+          <li>問題は左側と右側に交互に表示されます。</li>
+          <li>1問につき回答できるのは1回だけです。</li>
+          <li>一度選択すると、回答を変更できません。</li>
+          <li>回答しなくても、時間が来ると自動的に次の問題へ進みます。</li>
+          <li>実験中に正解・不正解は表示されません。</li>
+        </ul>
+      </section>
+
+      <section class="experiment-panel">
+        <h2>実験の条件</h2>
+        <div class="condition-summary">
+          <div><strong id="summary-questions"></strong><span>問題数</span></div>
+          <div><strong id="summary-duration"></strong><span>1問の制限時間</span></div>
+          <div><strong id="summary-total"></strong><span>課題の時間</span></div>
+        </div>
+        <p class="small-note">
+          課題中は音楽が再生されます。音楽を聴きながら、表示される問題に回答してください。
+        </p>
+      </section>
+
+      <section class="experiment-panel">
+        <h2>説明の確認</h2>
+        <label class="confirm-check">
+          <input type="checkbox" id="rules-confirm">
+          課題のルールを理解しました。
+        </label><p class="button-guidance" id="to-practice-guidance">
+  課題のルールを確認してチェックしてください。
+</p>
+      </section>
+
+      <div class="screen-actions">
+        <button type="button" class="secondary-button" id="back-to-entry">
+          戻る
+        </button>
+        <button type="button" class="primary-button" id="to-practice" disabled>
+          次へ進む
+        </button>
+      </div>
+    </section>
+
+
+<!-- 練習の案内 -->
+<section id="practice-screen" class="experiment-screen" hidden>
+  <div class="page-heading">
+    <p class="eyebrow">STEP 2</p>
+    <h1>練習の確認</h1>
+    <p>課題の操作に慣れてから本番に進みます。</p>
+  </div>
+
+  <section class="experiment-panel">
+
+    <!-- 練習未完了 -->
+    <div id="practice-not-done">
+      <h2>本番の前に練習してください</h2>
+
+      <p>
+        今回が初めての参加であるため、
+        本番に進む前に一度練習を完了する必要があります。
+      </p>
+
+      <p>
+        練習では音楽は流れず、回答データも
+        本番の実験データとして送信されません。
+      </p>
+
+      <a
+        class="primary-button button-link"
+        href="practice.html">
+        練習を始める
+      </a>
+    </div>
+
+    <!-- 練習完了済み -->
+    <div id="practice-done" hidden>
+      <h2>練習は完了しています</h2>
+
+      <p>
+        すでに練習を完了しています。
+        必要であれば、もう一度練習することもできます。
+      </p>
+
+      <a
+        class="secondary-button button-link"
+        href="practice.html">
+        もう一度練習する
+      </a>
+    </div>
+
+  </section>
+
+  <section class="experiment-panel">
+    <h2>本番について</h2>
+
+    <p>
+      本番では、練習と同じ形式の課題を音楽と同時に行います。
+      全24問で、1問につき3秒です。
+    </p>
+
+    <p>
+      本番の開始前には、全員がウォーミングアップを行います。
+    </p>
+  </section>
+
+  <div class="screen-actions">
+    <button
+      type="button"
+      class="secondary-button"
+      id="back-to-rules">
+      戻る
+    </button>
+
+    <button
+      type="button"
+      class="primary-button"
+      id="to-start">
+      本番の準備へ進む
+    </button>
+  </div>
+</section>
+
+    <!-- 本番開始前 -->
+    <section id="start-screen" class="experiment-screen" hidden>
+    <div class="page-heading">
+    <p class="eyebrow">STEP 3</p>
+    <h1>本番開始前の確認</h1>
+    <p>ウォーミングアップの後、本番を開始します。</p>
+    </div>
+
+    <section class="experiment-panel final-warning">
+    <h2>開始すると、まずウォーミングアップが始まります</h2>
+    <ul>
+        <li>最初に5問のウォーミングアップを行います。</li>
+        <li>ウォーミングアップ中は音楽が流れません。</li>
+        <li>ウォーミングアップ終了後、準備ができたら本番を開始できます。</li>
+        <li>本番は全24問で、1問につき3秒です。</li>
+        <li>本番開始後は途中で停止できません。</li>
+        <li>終了後はデータ送信が完了するまで待ってください。</li>
+    </ul>
+    </section>
+
+      <section class="experiment-panel">
+        <h2>最後に確認</h2>
+        <label class="confirm-check">
+          <input type="checkbox" id="final-confirm">
+          説明と注意事項を確認し、実験を開始する準備ができました。
+        </label>
+      </section>
+
+      <div class="screen-actions">
+        <button type="button" class="secondary-button" id="back-to-practice">
+          戻る
+        </button>
+        <button type="button" class="primary-button" id="start-experiment" disabled>
+        始める
+        </button><p class="button-guidance" id="start-guidance">
+  最終確認にチェックを入れると開始できます。
+</p>
+      </div>
+    </section>
+
+
+    <!-- 実験中 -->
+    <section id="task-screen" class="experiment-screen" hidden>
+      <div class="task-header">
+        <strong>集中力測定実験</strong>
+        <span id="task-status">準備中</span>
+      </div>
+
+      <p class="task-hint" id="task-hint">
+        ほかの2つと文字の組み合わせが異なるものを選んでください。
+      </p>
+
+      <main class="task-arena">
+        <section class="task-half inactive" id="left-half">
+          <div class="task-label" id="left-label"></div>
+          <div class="task-track"><div class="task-fill" id="left-progress"></div></div>
+          <p class="task-prompt" id="left-prompt"></p>
+          <div class="task-choices" id="left-choices"></div>
+        </section>
+
+        <section class="task-half inactive" id="right-half">
+          <div class="task-label" id="right-label"></div>
+          <div class="task-track"><div class="task-fill" id="right-progress"></div></div>
+          <p class="task-prompt" id="right-prompt"></p>
+          <div class="task-choices" id="right-choices"></div>
+        </section>
+      </main>
+
+      <p class="task-foot">
+        回答しなくても、時間が来ると自動で次の問題に進みます。
+      </p>
+    </section>
+
+    <!-- ウォーミングアップ終了・本番開始前 -->
+<section id="warmup-ready-screen"
+         class="experiment-screen"
+         hidden>
+
+  <div class="experiment-panel">
+
+    <h1>ウォーミングアップ終了</h1>
+
+    <p>
+  ウォーミングアップ（<span id="warmup-question-count"></span>問）が終了しました。
+</p>
+    <p>
+      ここから本番です。
+      姿勢を整え、集中してください。
+    </p>
+
+    <p>
+      準備ができたら、下のボタンを押してください。
+      ボタンを押すと、音楽と問題が同時に始まります。
+    </p>
+
+    <div class="screen-actions">
+      <button
+        id="start-real-experiment"
+        class="primary-button"
+        type="button">
+        本番を開始する
+      </button>
+    </div>
+
+  </div>
+</section>
+
+    <!-- 結果・送信 -->
+    <section id="result-screen" class="experiment-screen" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">COMPLETED</p>
+        <h1>実験終了</h1>
+        <p>お疲れさまでした。ご協力ありがとうございます。</p>
+      </div>
+
+      <section class="experiment-panel upload-panel" aria-live="polite">
+        <div id="upload-waiting">
+          <h2>データを送信しています</h2>
+          <p class="warning-lead">
+            送信が完了するまで、この画面を閉じないでください。
+          </p>
+          <p>通信状況によって、送信に時間がかかることがあります。</p>
+          <div class="upload-indicator"></div>
+        </div>
+
+        <div id="upload-success" hidden>
+        <h2>データを送信しました</h2>
+        <p>実験データの送信が完了しました。</p>
+        <a href="index.html" class="primary-button button-link">
+            ホームへ戻る
+        </a>
+        </div>
+
+        <div id="upload-failure" hidden>
+          <h2>送信結果を確認できませんでした</h2>
+          <p class="warning-lead">
+            データの保存が完了したか確認できません。
+          </p>
+          <p>
+            この画面を閉じたり、再読み込みしたりせず、実験の管理者に知らせてください。
+            参加回数などの進捗は更新されていません。
+          </p>
+        </div>
+      </section>
+    </section>
+    <section id="interrupted-screen"
+         class="experiment-screen"
+         hidden>
+
+  <h2>実験が中断されました</h2>
+
+  <p>
+    実験中にページを離れたため、今回の測定は無効になりました。
+  </p>
+
+  <p>
+    途中から再開することはできません。
+    お手数ですが、最初からやり直してください。
+  </p>
+
+  <button id="interrupted-return" type="button">
+    最初からやり直す
+  </button>
+
+</section>
+
+  </main>
+
+  <audio id="experiment-audio" preload="auto"></audio>
+</body>
+</html>

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+
+  <title>集中力測定実験</title>
+
+  <link rel="stylesheet" href="css/common.css">
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/core.js" defer></script>
+</head>
+
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+
+    <!-- 初回登録画面 -->
+    <section id="account-setup" class="panel" hidden>
+      <h1>はじめまして</h1>
+
+      <p>
+        利用を開始する前に、簡単な情報を登録してください。
+      </p>
+
+      <form id="account-form">
+
+        <div class="form-group">
+          <label for="username">ユーザー名</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            maxlength="30"
+            required
+            placeholder="ユーザー名を入力"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="user-category">あなたの属性</label>
+          <select id="user-category" name="userCategory" required>
+            <option value="">選択してください</option>
+            <option value="student">学生</option>
+            <option value="adult">大人・社会人</option>
+            <option value="other">その他</option>
+            <option value="no-answer">回答しない</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="birth-year">生まれた年</label>
+          <input
+            type="number"
+            id="birth-year"
+            name="birthYear"
+            min="1900"
+            max="2026"
+            placeholder="例：2009"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="gender">性別</label>
+          <select id="gender" name="gender">
+            <option value="">選択してください</option>
+            <option value="male">男性</option>
+            <option value="female">女性</option>
+            <option value="other">その他</option>
+            <option value="no-answer">回答しない</option>
+          </select>
+        </div>
+
+        <p class="notice">
+          登録した情報は、このブラウザ内に保存されます。
+          ブラウザのデータを削除すると、アカウント情報を
+          復旧できなくなるため注意してください。
+        </p>
+
+        <button type="submit" class="primary-button">
+          登録して利用を開始する
+        </button>
+      </form>
+    </section>
+
+
+    <!-- ホームページ -->
+    <section id="home-content" hidden>
+
+      <section class="hero">
+        <p class="eyebrow">WELCOME</p>
+        <h1>集中力測定実験</h1>
+
+        <p>
+          探究活動へのご協力をお願いします。
+        </p>
+
+        <p>
+          このサイトでは、実験やアンケートへの参加を
+          お願いしています。
+          また、参加者向けのおまけ機能も用意しています。
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>実験に参加する</h2>
+        <p>
+          音楽と注意の関係について調べる実験です。
+          説明をよく読んでから参加してください。
+        </p>
+        <a href="experiment.html" class="primary-button">
+          実験ページへ
+        </a>
+      </section>
+
+      <section class="panel">
+        <h2>おまけサービス</h2>
+        <p>
+          ○○など、ちょっとした便利機能を
+          利用できます。
+        </p>
+        <a href="dashboard.html" class="secondary-button">
+          おまけを見る
+        </a>
+      </section>
+
+      <section class="panel">
+        <h2>アンケート</h2>
+        <p>
+          アンケートへの協力をお願いする場合があります。
+        </p>
+        <a href="survey.html" class="text-link">
+          アンケートについて
+        </a>
+      </section>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>集中力測定実験</p>
+  </footer>
+
+</body>
+</html>

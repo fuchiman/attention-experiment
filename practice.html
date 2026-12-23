@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>練習 | 集中力測定実験</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/experiment.css">
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/practice.js" defer></script>
+</head>
+
+<body class="experiment-page">
+
+  <main class="experiment-container">
+
+    <!-- =========================================
+         1. 練習開始前の説明
+    ========================================== -->
+
+    <section id="intro-screen" class="experiment-screen">
+
+      <div class="page-heading">
+        <p class="eyebrow">PRACTICE</p>
+        <h1>練習</h1>
+        <p>
+          本番の実験を始める前に、課題の操作を練習します。
+          まずはルールを確認してください。
+        </p>
+      </div>
+
+      <div class="experiment-panel warning-panel">
+        <h2>練習について</h2>
+        <ul>
+          <li>練習では音楽は流れません。</li>
+          <li>練習の結果は実験データとして送信されません。</li>
+          <li>練習は何度でも繰り返すことができます。</li>
+          <li>本番と同じ操作方法で問題に取り組みます。</li>
+        </ul>
+      </div>
+
+      <div class="experiment-panel">
+        <h2>課題のルール</h2>
+
+        <p class="rule-lead">
+          3つの選択肢のうち、ほかの2つと異なるものを1つ選んでください。
+        </p>
+
+        <div class="example-question">
+          <p class="example-caption">例：次の3つのうち、異なるものは？</p>
+
+          <div class="example-options">
+
+            <div class="example-option">
+              <span>選択肢 1</span>
+              <strong>CGP</strong>
+            </div>
+
+            <div class="example-option example-correct">
+              <span>選択肢 2</span>
+              <strong>CPN</strong>
+            </div>
+
+            <div class="example-option">
+              <span>選択肢 3</span>
+              <strong>PGC</strong>
+            </div>
+
+          </div>
+
+          <p class="small-note">
+            この例では、選択肢2だけが異なる文字を含んでいます。
+          </p>
+        </div>
+
+        <h3>操作方法</h3>
+        <ol>
+          <li>表示された3つの選択肢から、異なるものを選びます。</li>
+          <li>1問につき回答できるのは1回だけです。</li>
+          <li>一度選択すると、回答を変更することはできません。</li>
+          <li>制限時間が過ぎると、自動的に次の問題へ進みます。</li>
+          <li>時間内に回答できなかった場合は、未回答になります。</li>
+        </ol>
+      </div>
+
+      <div class="experiment-panel">
+        <h2>練習の設定</h2>
+
+<div class="condition-summary">
+  <div>
+    <strong id="summary-questions">10問</strong>
+    <span>問題数</span>
+  </div>
+
+  <div>
+    <strong id="summary-duration">3秒</strong>
+    <span>1問あたり</span>
+  </div>
+
+  <div>
+    <strong id="summary-total">約30秒</strong>
+    <span>所要時間</span>
+  </div>
+</div>
+
+        <p class="small-note">
+          練習では、回答結果を確認できます。
+          操作に慣れてから本番に進んでください。
+        </p>
+      </div>
+
+      <div class="screen-actions">
+        <button
+          type="button"
+          class="primary-button"
+          id="start-practice"
+        >
+          練習を開始する
+        </button>
+      </div>
+
+      <a href="experiment.html" class="text-link button-link">
+        本番の実験ページへ戻る
+      </a>
+
+    </section>
+
+
+    <!-- =========================================
+         2. 練習問題
+    ========================================== -->
+
+    <section
+      id="task-screen"
+      class="experiment-screen"
+      hidden
+    >
+
+      <div class="task-header">
+        <strong>練習問題</strong>
+        <span id="task-status"></span>
+      </div>
+
+      <p class="task-hint" id="task-hint">
+        ほかの2つと文字の組み合わせが異なるものを選んでください。
+      </p>
+
+      <div class="task-arena">
+
+        <!-- 左側 -->
+        <div id="left-half" class="task-half inactive">
+
+          <div id="left-label" class="task-label"></div>
+
+          <div class="task-track">
+            <div id="left-progress" class="task-fill"></div>
+          </div>
+
+          <p id="left-prompt" class="task-prompt"></p>
+
+          <div id="left-choices" class="task-choices"></div>
+
+        </div>
+
+        <!-- 右側 -->
+        <div id="right-half" class="task-half inactive">
+
+          <div id="right-label" class="task-label"></div>
+
+          <div class="task-track">
+            <div id="right-progress" class="task-fill"></div>
+          </div>
+
+          <p id="right-prompt" class="task-prompt"></p>
+
+          <div id="right-choices" class="task-choices"></div>
+
+        </div>
+
+      </div>
+
+      <p class="task-foot" id="task-foot">
+        回答は1回だけです。時間が過ぎると次の問題に進みます。
+      </p>
+
+    </section>
+
+
+    <!-- =========================================
+         3. 練習結果
+    ========================================== -->
+
+    <section
+      id="result-screen"
+      class="experiment-screen"
+      hidden
+    >
+
+      <div class="page-heading">
+        <p class="eyebrow">PRACTICE RESULT</p>
+        <h1>練習終了</h1>
+        <p>
+          練習問題が終了しました。
+          結果を確認して、本番に進むか、もう一度練習するか選んでください。
+        </p>
+      </div>
+
+      <div class="experiment-panel">
+
+        <h2>今回の結果</h2>
+
+        <div class="result-metrics">
+
+          <div class="result-metric">
+            <strong id="result-correct">0</strong>
+            <span>正解</span>
+          </div>
+
+          <div class="result-metric">
+            <strong id="result-wrong">0</strong>
+            <span>不正解</span>
+          </div>
+
+          <div class="result-metric">
+            <strong id="result-omitted">0</strong>
+            <span>未回答</span>
+          </div>
+
+        </div>
+
+        <p
+          id="result-accuracy"
+          style="text-align:center; font-weight:bold;"
+        >
+          回答した問題の正答率：0.0%
+        </p>
+
+        <p class="small-note">
+          この結果は練習用のものであり、実験データとしては送信されません。
+        </p>
+
+      </div>
+
+      <div class="experiment-panel">
+        <h2>次に進む</h2>
+
+        <p>
+          操作方法を理解できたら、本番の実験に進んでください。
+          まだ不安がある場合は、もう一度練習することができます。
+        </p>
+
+        <div class="screen-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="repeat-practice"
+          >
+            もう一度練習する
+          </button>
+
+          <a
+            href="experiment.html"
+            class="primary-button button-link"
+            id="to-experiment"
+          >
+            本番の実験へ進む
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <p>集中力測定実験</p>
+  </footer>
+
+</body>
+</html>
