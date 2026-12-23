@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>おまけ | 集中力測定実験</title>
+
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+
+<body>
+
+  <header id="site-header"></header>
+
+  <main class="container bonus-container">
+
+    <section class="hero">
+      <p class="eyebrow">BONUS SERVICES</p>
+      <h1>おまけ</h1>
+      <p>
+        実験への参加特典として、さまざまなサービスを利用できます。
+      </p>
+    </section>
+
+
+    <!-- 特典の状態 -->
+
+    <section class="panel bonus-status-panel">
+
+      <div class="bonus-status-heading">
+        <h2>特典の利用状況</h2>
+        <span id="bonus-status-badge"></span>
+      </div>
+
+      <p id="bonus-status-message"></p>
+
+      <div id="bonus-timer-area" hidden>
+        <p class="bonus-timer-label">
+          特典の有効期限まで
+        </p>
+
+        <div id="bonus-timer">
+          08:00:00
+        </div>
+
+        <p class="bonus-expiry-note">
+          特典を取得してから8時間有効です。
+        </p>
+      </div>
+
+      <a
+        href="./benefits.html"
+        class="secondary-button bonus-detail-link"
+      >
+        特典の詳細を見る
+      </a>
+
+    </section>
+
+
+    <!-- サービス一覧 -->
+
+    <section class="service-section">
+
+      <h2>利用できるサービス</h2>
+
+      <div class="service-list">
+
+        <!-- 古文単語帳 -->
+
+        <a
+          href="./kobuntango/index.html"
+          class="service-card"
+          id="kobuntango-link"
+        >
+
+          <div class="service-card-icon">
+            <span>文</span>
+          </div>
+
+          <div class="service-card-content">
+
+            <div class="service-card-heading">
+              <h3>古文単語帳</h3>
+              <span
+                class="service-status"
+                id="kobuntango-status"
+              >
+              </span>
+            </div>
+
+            <p>
+              古文単語の意味をクイズやフラッシュカードで確認できます。
+            </p>
+
+            <span class="service-card-link">
+              サービスを開く →
+            </span>
+
+          </div>
+
+        </a>
+
+
+        <!-- 今後追加するサービス -->
+
+        <div class="service-card service-card-disabled">
+
+          <div class="service-card-icon">
+            <span>＋</span>
+          </div>
+
+          <div class="service-card-content">
+
+            <div class="service-card-heading">
+              <h3>新しいサービス</h3>
+              <span class="service-status preparing">
+                準備中
+              </span>
+            </div>
+
+            <p>
+              今後、新しいサービスを追加する予定です。
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    集中力測定実験
+  </footer>
+
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/dashboard.js"></script>
+
+</body>
+</html>

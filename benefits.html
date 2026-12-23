@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特典 | 集中力測定実験</title>
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/benefits.css">
+
+  <script src="js/storage.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/benefits.js" defer></script>
+</head>
+
+<body>
+  <header id="site-header"></header>
+
+  <main class="container benefits-container">
+    <section class="hero">
+      <p class="hero-label">BONUS</p>
+      <h1>特典</h1>
+      <p>
+        実験への参加などによって獲得できる特典を利用できます。
+      </p>
+    </section>
+
+    <section class="panel benefits-status-panel">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">CURRENT STATUS</p>
+          <h2>現在の利用状況</h2>
+        </div>
+        <span id="benefits-status-badge" class="status-badge">
+          確認中
+        </span>
+      </div>
+
+      <div id="benefits-active-content" hidden>
+        <p class="status-message">
+          現在、特典を利用できます。
+        </p>
+
+        <p class="remaining-label">利用可能な残り時間</p>
+        <p id="benefits-countdown" class="countdown">
+          --:--:--
+        </p>
+
+        <p class="status-note">
+          有効期間が終了すると、特典サービスを利用できなくなります。
+        </p>
+
+        <a href="dashboard.html" class="primary-button benefits-link">
+          おまけホームへ
+        </a>
+      </div>
+
+      <div id="benefits-inactive-content" hidden>
+        <p class="status-message">
+          現在、利用できる特典はありません。
+        </p>
+
+        <p class="status-note">
+          特典を獲得すると、獲得した時点から8時間、
+          対象のサービスを利用できます。
+        </p>
+
+        <a href="dashboard.html" class="secondary-button benefits-link">
+          おまけホームへ
+        </a>
+      </div>
+    </section>
+
+    <section class="panel benefits-info-panel">
+      <p class="section-label">ABOUT BENEFITS</p>
+      <h2>特典について</h2>
+
+      <div class="benefit-info-item">
+        <span class="info-number">01</span>
+        <div>
+          <h3>利用可能時間は8時間</h3>
+          <p>
+            特典を獲得した時点から8時間、対象のサービスを利用できます。
+          </p>
+        </div>
+      </div>
+
+      <div class="benefit-info-item">
+        <span class="info-number">02</span>
+        <div>
+          <h3>残り時間を確認できる</h3>
+          <p>
+            このページやおまけホームで、利用可能な残り時間を確認できます。
+          </p>
+        </div>
+      </div>
+
+      <div class="benefit-info-item">
+        <span class="info-number">03</span>
+        <div>
+          <h3>期限が過ぎると利用終了</h3>
+          <p>
+            有効期間が終了すると、対象サービスは利用できなくなります。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <p class="benefits-footer-note">
+      特典の利用状況は、この端末のブラウザに保存されています。
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p>集中力測定実験</p>
+  </footer>
+</body>
+</html>
