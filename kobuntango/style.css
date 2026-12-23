@@ -309,6 +309,11 @@ button {
     background: #ddd;
 }
 
+#finish-button {
+    background: #666;
+    color: white;
+}
+
 
 /* スマホ */
 

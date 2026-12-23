@@ -6,7 +6,9 @@
 
     <title>古文単語クイズ</title>
 
+    <link rel="stylesheet" href="../css/common.css">
     <link rel="stylesheet" href="./style.css">
+
     <script src="../js/storage.js"></script>
 
     <script>
@@ -17,7 +19,7 @@
 </head>
 
 <body>
-
+<header id="site-header"></header>
 <div class="container">
 
     <!-- スタート画面 -->
@@ -95,6 +97,9 @@
                 次へ進む
             </button>
 
+            <button id="finish-button" onclick="location.reload()">
+                終わる
+            </button>
             <button id="review-button">
                 復習
             </button>
@@ -142,8 +147,13 @@
 
 </div>
 
+<script src="../js/navigation.js"></script>
 <script src="./words.js"></script>
 <script src="./script.js"></script>
+
+<script>
+    AppNavigation.render();
+</script>
 
 </body>
 </html>
