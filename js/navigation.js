@@ -36,7 +36,7 @@ const AppNavigation = {
           <a href="index.html">ホーム</a>
           <a href="dashboard.html">おまけ</a>
           <a href="benefits.html">特典</a>
-          <a href="practice.html">実験</a>
+          <a href="experiment.html">実験</a>
         </nav>
 
         <div class="header-user">

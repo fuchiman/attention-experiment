@@ -36,7 +36,8 @@ const DEFAULT_APP_DATA = {
 
   benefits: {
     unlockedBenefits: [],
-    countdownSettings: {}
+    countdownSettings: {},
+    bonusExpiresAt: null
   }
 };
 
@@ -96,6 +97,47 @@ function getAppData() {
     ) {
       throw new Error("保存データの形式が不正です");
     }
+    // ==============================
+// 特典データの補完
+// ==============================
+
+let benefitsChanged = false;
+
+if (
+  !data.benefits ||
+  typeof data.benefits !== "object"
+) {
+  data.benefits = {
+    unlockedBenefits: [],
+    countdownSettings: {},
+    bonusExpiresAt: null
+  };
+
+  benefitsChanged = true;
+}
+
+if (!Array.isArray(data.benefits.unlockedBenefits)) {
+  data.benefits.unlockedBenefits = [];
+  benefitsChanged = true;
+}
+
+if (
+  !data.benefits.countdownSettings ||
+  typeof data.benefits.countdownSettings !== "object"
+) {
+  data.benefits.countdownSettings = {};
+  benefitsChanged = true;
+}
+
+if (
+  !Object.prototype.hasOwnProperty.call(
+    data.benefits,
+    "bonusExpiresAt"
+  )
+) {
+  data.benefits.bonusExpiresAt = null;
+  benefitsChanged = true;
+}
 
     // 旧deviceIdとの同期
     const legacyId = localStorage.getItem(
@@ -116,10 +158,14 @@ function getAppData() {
     }
 
     // 新アプリ側にも保存
-    if (data.profile.deviceId !== deviceId) {
-      data.profile.deviceId = deviceId;
-      saveAppData(data);
-    }
+if (data.profile.deviceId !== deviceId) {
+  data.profile.deviceId = deviceId;
+  benefitsChanged = true;
+}
+
+if (benefitsChanged) {
+  saveAppData(data);
+}
 
     return data;
 
@@ -196,6 +242,74 @@ function updateAppData(callback) {
   return data;
 }
 
+/* =========================
+   特典の有効期限管理
+========================= */
+
+const STUDENT_APP_BONUS_DURATION =
+  8 * 60 * 60 * 1000;
+
+
+/*
+ * 特典を取得したときに呼び出す。
+ * 取得時点から8時間有効。
+ */
+function activateBonusPeriod() {
+
+  const expiresAt =
+    Date.now() + STUDENT_APP_BONUS_DURATION;
+
+  updateAppData(data => {
+
+    data.benefits.bonusExpiresAt =
+      expiresAt;
+
+  });
+
+  return expiresAt;
+}
+
+
+/*
+ * 特典が現在有効かどうか
+ */
+function isBonusActive() {
+
+  const data = getAppData();
+
+  const expiresAt =
+    data.benefits.bonusExpiresAt;
+
+  return (
+    typeof expiresAt === "number" &&
+    Number.isFinite(expiresAt) &&
+    Date.now() < expiresAt
+  );
+}
+
+
+/*
+ * 残り時間をミリ秒で取得
+ */
+function getBonusRemainingMs() {
+
+  const data = getAppData();
+
+  const expiresAt =
+    data.benefits.bonusExpiresAt;
+
+  if (
+    typeof expiresAt !== "number" ||
+    !Number.isFinite(expiresAt)
+  ) {
+    return 0;
+  }
+
+  return Math.max(
+    0,
+    expiresAt - Date.now()
+  );
+}
 
 /* =========================
    ID取得

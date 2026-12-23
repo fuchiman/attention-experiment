@@ -36,6 +36,11 @@ const SETTINGS = {
       id: "music_C",
       name: "音源C",
       src: "./audio/musicca-C.mp3"
+    },
+    {
+      id: "music_D",
+      name: "音源D",
+      src: "./audio/musicca-D.mp3"
     }
   ],
 
@@ -401,34 +406,42 @@ function updatePracticeScreen() {
   }
 
 
-  function updateProgressAfterSuccess() {
-    const data = getAppData();
-    const exp = data.experiment;
+function updateProgressAfterSuccess() {
+  const data = getAppData();
+  const exp = data.experiment;
 
-    // 送信開始後に別の進捗変更があった場合は更新しない
-    if (
-      exp.conditionIndex !== currentConditionIndex ||
-      exp.conditionOrder[currentConditionIndex] !== currentMusic.id
-    ) {
-      throw new Error("実験の進捗が一致しません。");
-    }
-
-    exp.totalExperimentCount =
-      (Number(exp.totalExperimentCount) || 0) + 1;
-
-    const nextIndex = currentConditionIndex + 1;
-
-    if (nextIndex >= currentConditionOrder.length) {
-      // 全音源を1回ずつ実施した
-      exp.setNumber = (Number(exp.setNumber) || 0) + 1;
-      exp.conditionOrder = shuffle(TRACKS.map(track => track.id));
-      exp.conditionIndex = 0;
-    } else {
-      exp.conditionIndex = nextIndex;
-    }
-
-    saveAppData(data);
+  // 送信開始後に別の進捗変更があった場合は更新しない
+  if (
+    exp.conditionIndex !== currentConditionIndex ||
+    exp.conditionOrder[currentConditionIndex] !== currentMusic.id
+  ) {
+    throw new Error("実験の進捗が一致しません。");
   }
+
+  // 実験回数を加算
+  exp.totalExperimentCount =
+    (Number(exp.totalExperimentCount) || 0) + 1;
+
+  // 8時間の特典を付与
+  // すでに特典が有効な場合も、今回の取得時点から8時間に更新する
+  data.benefits.bonusExpiresAt =
+    Date.now() + STUDENT_APP_BONUS_DURATION;
+
+  // 次の音源へ進む
+  const nextIndex = currentConditionIndex + 1;
+
+  if (nextIndex >= currentConditionOrder.length) {
+    // 全音源を1回ずつ実施した
+    exp.setNumber = (Number(exp.setNumber) || 0) + 1;
+    exp.conditionOrder = shuffle(TRACKS.map(track => track.id));
+    exp.conditionIndex = 0;
+  } else {
+    exp.conditionIndex = nextIndex;
+  }
+
+  // 進捗と特典をまとめて保存
+  saveAppData(data);
+}
 
 
   /* -----------------------------------------------------

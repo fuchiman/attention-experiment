@@ -1,0 +1,130 @@
+.benefits-container {
+  padding-bottom: 48px;
+}
+
+.hero-label,
+.section-label {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.benefits-status-panel,
+.benefits-info-panel {
+  margin-top: 24px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.section-heading h2,
+.benefits-info-panel h2 {
+  margin: 0;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-message {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.remaining-label {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.countdown {
+  font-size: clamp(2.4rem, 8vw, 3.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.status-note {
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.benefits-link {
+  display: block;
+  width: fit-content;
+  margin-top: 24px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.benefit-info-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.benefit-info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-number {
+  flex-shrink: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.benefit-info-item h3 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.benefit-info-item p {
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.benefits-footer-note {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .benefits-link {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
