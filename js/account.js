@@ -54,8 +54,8 @@ const AppAccount = {
     const userCategory =
       document.getElementById("user-category").value;
 
-    const birthYearInput =
-      document.getElementById("birth-year").value;
+    const cohort =
+      document.getElementById("cohort").value;
 
     const gender =
       document.getElementById("gender").value;
@@ -71,20 +71,9 @@ const AppAccount = {
       return;
     }
 
-    // 生まれた年
-    let birthYear = null;
-
-    if (birthYearInput !== "") {
-      birthYear = Number(birthYearInput);
-
-      if (
-        !Number.isInteger(birthYear) ||
-        birthYear < 1900 ||
-        birthYear > new Date().getFullYear()
-      ) {
-        alert("生まれた年を正しく入力してください。");
-        return;
-      }
+    if (!cohort) {
+      alert("何回生か選択してください。");
+      return;
     }
 
     try {
@@ -98,7 +87,7 @@ const AppAccount = {
 
       data.profile.username = username;
       data.profile.userCategory = userCategory;
-      data.profile.birthYear = birthYear;
+      data.profile.cohort = cohort;
       data.profile.gender = gender;
 
       data.profile.hasVisited = true;
