@@ -13,7 +13,7 @@ const DEFAULT_APP_DATA = {
     deviceId: "",
     hasVisited: false,
     username: "",
-    birthYear: null,
+    cohort: "",
     gender: "",
     userCategory: ""
   },
@@ -78,7 +78,6 @@ function createDefaultAppData() {
    保存データの読み込み
 ========================= */
 
-
 function getAppData() {
   const rawData = localStorage.getItem(STORAGE_KEY);
 
@@ -97,49 +96,81 @@ function getAppData() {
     ) {
       throw new Error("保存データの形式が不正です");
     }
+
+    let dataChanged = false;
+
+
     // ==============================
-// 特典データの補完
-// ==============================
+    // プロフィールデータの補完
+    // ==============================
 
-let benefitsChanged = false;
+    if (
+      !Object.prototype.hasOwnProperty.call(
+        data.profile,
+        "cohort"
+      )
+    ) {
+      data.profile.cohort = "";
+      dataChanged = true;
+    }
 
-if (
-  !data.benefits ||
-  typeof data.benefits !== "object"
-) {
-  data.benefits = {
-    unlockedBenefits: [],
-    countdownSettings: {},
-    bonusExpiresAt: null
-  };
+    // 旧データの生まれた年を削除
+    if (
+      Object.prototype.hasOwnProperty.call(
+        data.profile,
+        "birthYear"
+      )
+    ) {
+      delete data.profile.birthYear;
+      dataChanged = true;
+    }
 
-  benefitsChanged = true;
-}
 
-if (!Array.isArray(data.benefits.unlockedBenefits)) {
-  data.benefits.unlockedBenefits = [];
-  benefitsChanged = true;
-}
+    // ==============================
+    // 特典データの補完
+    // ==============================
 
-if (
-  !data.benefits.countdownSettings ||
-  typeof data.benefits.countdownSettings !== "object"
-) {
-  data.benefits.countdownSettings = {};
-  benefitsChanged = true;
-}
+    if (
+      !data.benefits ||
+      typeof data.benefits !== "object"
+    ) {
+      data.benefits = {
+        unlockedBenefits: [],
+        countdownSettings: {},
+        bonusExpiresAt: null
+      };
 
-if (
-  !Object.prototype.hasOwnProperty.call(
-    data.benefits,
-    "bonusExpiresAt"
-  )
-) {
-  data.benefits.bonusExpiresAt = null;
-  benefitsChanged = true;
-}
+      dataChanged = true;
+    }
 
+    if (!Array.isArray(data.benefits.unlockedBenefits)) {
+      data.benefits.unlockedBenefits = [];
+      dataChanged = true;
+    }
+
+    if (
+      !data.benefits.countdownSettings ||
+      typeof data.benefits.countdownSettings !== "object"
+    ) {
+      data.benefits.countdownSettings = {};
+      dataChanged = true;
+    }
+
+    if (
+      !Object.prototype.hasOwnProperty.call(
+        data.benefits,
+        "bonusExpiresAt"
+      )
+    ) {
+      data.benefits.bonusExpiresAt = null;
+      dataChanged = true;
+    }
+
+
+    // ==============================
     // 旧deviceIdとの同期
+    // ==============================
+
     const legacyId = localStorage.getItem(
       LEGACY_DEVICE_ID_KEY
     );
@@ -158,14 +189,19 @@ if (
     }
 
     // 新アプリ側にも保存
-if (data.profile.deviceId !== deviceId) {
-  data.profile.deviceId = deviceId;
-  benefitsChanged = true;
-}
+    if (data.profile.deviceId !== deviceId) {
+      data.profile.deviceId = deviceId;
+      dataChanged = true;
+    }
 
-if (benefitsChanged) {
-  saveAppData(data);
-}
+
+    // ==============================
+    // 変更があれば保存
+    // ==============================
+
+    if (dataChanged) {
+      saveAppData(data);
+    }
 
     return data;
 
@@ -177,7 +213,6 @@ if (benefitsChanged) {
     );
   }
 }
-
 
 
 /* =========================
@@ -241,6 +276,7 @@ function updateAppData(callback) {
 
   return data;
 }
+
 
 /* =========================
    特典の有効期限管理
@@ -310,6 +346,7 @@ function getBonusRemainingMs() {
     expiresAt - Date.now()
   );
 }
+
 
 /* =========================
    ID取得
